@@ -1,11 +1,152 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// หน้า Landing Page โรงเรียนวัชระวิทยา
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>หน้าหลัก | โรงเรียนวัชระวิทยา</title>
+	<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<main>
+		<header class="hero">
+			<div class="hero-content">
+				<h1>ยินดีต้อนรับสู่ <br/><span class="highlight">โรงเรียนวัชระวิทยา</span></h1>
+				<p>จ.กำแพงเพชร | แหล่งเรียนรู้ชั้นนำที่มุ่งเน้นพัฒนาศักยภาพผู้เรียน สู่ความเป็นเลิศในทุกด้าน</p>
+				<a href="#" class="cta-button">เข้าสู่ระบบบริการออนไลน์</a>
+			</div>
+		</header>
+
+		<section class="news-section">
+			<h2>📰 5 ข่าวสารและกิจกรรมล่าสุด</h2>
+			<div class="news-grid">
+				<article class="news-card">
+					<div class="news-badge">อันดับ 1</div>
+					<h3>กีฬาสีประจำปี "วัชระเกมส์ ครั้งที่ 25"</h3>
+					<p>สรุปผลการแข่งขันกรีฑาและกีฬาสีประเภทต่างๆ เพื่อส่งเสริมความสามัคคีและน้ำใจนักกีฬาของนักเรียนทุกระดับชั้น</p>
+				</article>
+
+				<article class="news-card">
+					<div class="news-badge">อันดับ 2</div>
+					<h3>แชมป์ตอบปัญหาวิชาการ ระดับภาคอีสาน</h3>
+					<p>ตัวแทนนักเรียนคว้ารางวัลชนะเลิศ และได้รับสิทธิ์เป็นตัวแทนเข้าแข่งขันต่อในระดับประเทศ</p>
+				</article>
+
+				<article class="news-card">
+					<div class="news-badge">อันดับ 3</div>
+					<h3>รับสมัครนักเรียนใหม่ ปี 2569</h3>
+					<p>แจ้งกำหนดการเปิดรับสมัคร วันเวลาทดสอบความรู้ และสอบสัมภาษณ์สำหรับ ม.1 และ ม.4</p>
+				</article>
+
+				<article class="news-card">
+					<div class="news-badge">อันดับ 4</div>
+					<h3>โครงการ "รักษ์วัชระ รักษ์โลก"</h3>
+					<p>กิจกรรมร่วมใจปลูกต้นไม้เพิ่มพื้นที่สีเขียว 500 ต้น และรณรงค์ลดการใช้พลาสติกแบบครั้งเดียวทิ้ง</p>
+				</article>
+
+				<article class="news-card">
+					<div class="news-badge">อันดับ 5</div>
+					<h3>อบรมทักษะเทคโนโลยี AI</h3>
+					<p>ร่วมมือกับ NECTEC จัดอบรมความรู้ด้านปัญญาประดิษฐ์เบื้องต้น ให้คณะครูและนักเรียนกว่า 165 คน</p>
+				</article>
+			</div>
+		</section>
+	</main>
+</body>
+</html>
+
+<style>
+	:root {
+		--primary: #1e3a8a;
+		--secondary: #3b82f6;
+		--accent: #f59e0b;
+		--bg-color: #f8fafc;
+	}
+	body {
+		margin: 0;
+		font-family: 'Sarabun', sans-serif;
+		background-color: var(--bg-color);
+		color: #334155;
+	}
+	.hero {
+		background: linear-gradient(135deg, var(--primary), var(--secondary));
+		color: white;
+		text-align: center;
+		padding: 6rem 1rem;
+	}
+	.hero h1 {
+		font-size: 3rem;
+		margin-bottom: 1rem;
+		line-height: 1.2;
+	}
+	.highlight {
+		color: var(--accent);
+	}
+	.cta-button {
+		display: inline-block;
+		margin-top: 2rem;
+		padding: 0.8rem 2rem;
+		background-color: var(--accent);
+		color: white;
+		text-decoration: none;
+		border-radius: 50px;
+		font-weight: bold;
+		transition: transform 0.2s;
+	}
+	.cta-button:hover {
+		transform: scale(1.05);
+	}
+	.news-section {
+		max-width: 1100px;
+		margin: 4rem auto;
+		padding: 0 1rem;
+	}
+	.news-section h2 {
+		text-align: center;
+		color: var(--primary);
+		margin-bottom: 3rem;
+		font-size: 2rem;
+	}
+	.news-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 2rem;
+	}
+	.news-card {
+		background: white;
+		padding: 2rem;
+		border-radius: 12px;
+		box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+		border-top: 5px solid var(--secondary);
+		position: relative;
+		transition: translateY 0.3s;
+	}
+	.news-card:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+	}
+	.news-badge {
+		position: absolute;
+		top: -15px;
+		left: 20px;
+		background: var(--accent);
+		color: white;
+		padding: 0.3rem 1rem;
+		border-radius: 20px;
+		font-size: 0.8rem;
+		font-weight: bold;
+	}
+	.news-card h3 {
+		color: var(--primary);
+		margin-top: 0.5rem;
+		font-size: 1.2rem;
+	}
+	.news-card p {
+		color: #64748b;
+		line-height: 1.6;
+		font-size: 0.95rem;
+	}
+</style>
